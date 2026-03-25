@@ -1,0 +1,61 @@
+@if (taskService.lastResult(); as r) {
+  <section class="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm sm:p-8">
+    <h1 class="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">Recommended priority</h1>
+    <p class="mt-2 text-lg font-medium text-zinc-900">{{ r.taskName }}</p>
+
+    <dl class="mt-6 grid gap-4 border-t border-zinc-100 pt-6 sm:grid-cols-2">
+      <div>
+        <dt class="text-[0.65rem] font-semibold uppercase tracking-wider text-zinc-400">Urgency</dt>
+        <dd class="mt-0.5 text-sm font-medium text-zinc-800">{{ r.urgency | titlecase }}</dd>
+      </div>
+      @if (r.deadline) {
+        <div>
+          <dt class="text-[0.65rem] font-semibold uppercase tracking-wider text-zinc-400">Deadline</dt>
+          <dd class="mt-0.5 text-sm font-medium text-zinc-800">{{ r.deadline }}</dd>
+        </div>
+      }
+    </dl>
+
+    @switch (r.priorityLevel) {
+      @case ('high') {
+        <article
+          class="mt-6 rounded-xl border border-red-200/90 bg-red-50/80 p-4 sm:p-5"
+        >
+          <p class="text-[0.65rem] font-bold uppercase tracking-widest text-red-700">{{ r.priorityLabel }}</p>
+          <p class="mt-2 text-sm leading-relaxed text-red-950/90">{{ r.summary }}</p>
+        </article>
+      }
+      @case ('medium') {
+        <article
+          class="mt-6 rounded-xl border border-amber-200/90 bg-amber-50/80 p-4 sm:p-5"
+        >
+          <p class="text-[0.65rem] font-bold uppercase tracking-widest text-amber-800">{{ r.priorityLabel }}</p>
+          <p class="mt-2 text-sm leading-relaxed text-amber-950/90">{{ r.summary }}</p>
+        </article>
+      }
+      @case ('low') {
+        <article
+          class="mt-6 rounded-xl border border-emerald-200/90 bg-emerald-50/80 p-4 sm:p-5"
+        >
+          <p class="text-[0.65rem] font-bold uppercase tracking-widest text-emerald-800">{{ r.priorityLabel }}</p>
+          <p class="mt-2 text-sm leading-relaxed text-emerald-950/90">{{ r.summary }}</p>
+        </article>
+      }
+    }
+
+    <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-zinc-100 pt-6">
+      <a
+        routerLink="/"
+        class="inline-flex items-center justify-center rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 shadow-sm no-underline transition hover:bg-zinc-50"
+      >
+        New task
+      </a>
+      <a
+        routerLink="/history"
+        class="text-sm font-medium text-zinc-500 no-underline transition hover:text-zinc-900"
+      >
+        History
+      </a>
+    </div>
+  </section>
+}

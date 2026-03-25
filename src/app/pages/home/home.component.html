@@ -1,0 +1,63 @@
+<section
+  class="rounded-2xl border border-zinc-200/90 bg-white p-6 shadow-sm sm:p-8"
+>
+  <h1 class="text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl">Prioritize a task</h1>
+  <p class="mt-2 text-sm leading-relaxed text-zinc-500">
+    Enter details below. You’ll see a rule-based priority on the next screen.
+  </p>
+
+  <form (ngSubmit)="submit()" #f="ngForm" class="mt-6 space-y-5">
+    <label class="block">
+      <span class="mb-1.5 block text-xs font-medium uppercase tracking-wide text-zinc-500">Task name</span>
+      <input
+        type="text"
+        name="taskName"
+        [(ngModel)]="taskName"
+        required
+        placeholder="e.g. Ship quarterly report"
+        autocomplete="off"
+        class="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition placeholder:text-zinc-400 focus:border-zinc-300 focus:ring-2 focus:ring-zinc-900/10"
+      />
+    </label>
+
+    <label class="block">
+      <span class="mb-1.5 block text-xs font-medium uppercase tracking-wide text-zinc-500">Urgency</span>
+      <select
+        name="urgency"
+        [(ngModel)]="urgency"
+        required
+        class="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition focus:border-zinc-300 focus:ring-2 focus:ring-zinc-900/10"
+      >
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </label>
+
+    <label class="block">
+      <span class="mb-1.5 block text-xs font-medium uppercase tracking-wide text-zinc-500">Deadline</span>
+      <input
+        type="date"
+        name="deadline"
+        [(ngModel)]="deadline"
+        class="w-full rounded-xl border border-zinc-200 bg-white px-3 py-2.5 text-sm text-zinc-900 shadow-sm outline-none transition focus:border-zinc-300 focus:ring-2 focus:ring-zinc-900/10"
+      />
+    </label>
+
+    <div class="flex flex-wrap items-center gap-3 pt-1">
+      <button
+        type="submit"
+        [disabled]="!f.valid || !taskName.trim()"
+        class="inline-flex items-center justify-center rounded-xl bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40"
+      >
+        Get priority
+      </button>
+      <a
+        routerLink="/history"
+        class="text-sm font-medium text-zinc-500 no-underline transition hover:text-zinc-900"
+      >
+        View history
+      </a>
+    </div>
+  </form>
+</section>
